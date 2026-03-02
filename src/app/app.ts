@@ -11,7 +11,6 @@ import { NgIf } from '@angular/common';
   styleUrl: './app.css'
 })
 export class App {
-  
     isLoggedIn = true;
     constructor(public userService:Users) {}
   ngOnInit(){

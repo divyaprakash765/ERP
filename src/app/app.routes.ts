@@ -3,6 +3,8 @@ import { Home } from './components/home/home';
 import { Signup } from './components/users/signup/signup';
 import { Login } from './components/users/login/login';
 import { Profile } from './components/profile/profile';
+import { authGuard } from './guards/auth-guard';
+import { noAuthGuard } from './guards/no-auth-guard';
 
 export const routes: Routes = [
     {
@@ -11,14 +13,17 @@ export const routes: Routes = [
     },
     {
         path : 'signup',
-        component: Signup
+        component: Signup,
+        canActivate: [noAuthGuard]
     },
     {
         path: 'login',
-        component: Login
+        component: Login,
+        canActivate: [noAuthGuard]
     },
     {
         path: 'profile',
-        component: Profile
+        component: Profile,
+        canActivate: [authGuard]
     }
 ];
