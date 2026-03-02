@@ -1,0 +1,10 @@
+<div class="flex justify-center gap-5 py-2 bg-blue-300 opacity-[80%]">
+<h1 class="cursor-pointer hover:bg-blue-400 px-2 py-1 rounded-md font-semibold" routerLink="">Home</h1>
+<h1 *ngIf="!userService.checkAuth()" class="cursor-pointer hover:bg-blue-400 px-2 py-1 rounded-md font-semibold" routerLink="signup">Register</h1>
+<h1 *ngIf="!userService.checkAuth()" class="cursor-pointer hover:bg-blue-400 px-2 py-1 rounded-md font-semibold" routerLink="login">Log in</h1>
+<div *ngIf="userService.checkAuth()" class="flex">
+    <h1 class="cursor-pointer hover:bg-blue-400 px-2 py-1 rounded-md font-semibold" routerLink="profile">Profile</h1>
+<h1 (click)="handleLogOut()" class="cursor-pointer hover:bg-blue-400 px-2 py-1 rounded-md font-semibold" routerLink="">log out</h1>
+</div>
+</div>
+<router-outlet></router-outlet>

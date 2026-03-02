@@ -1,0 +1,80 @@
+<div class="w-[20%] mx-auto">
+  <form #userForm="ngForm"
+        (ngSubmit)="signupHandler(userForm)"
+        novalidate>
+
+    <input 
+      ngModel
+      name="username"
+      #username="ngModel"
+      required
+      minlength="3"
+      class="bg-zinc-200 mt-4 rounded-md w-full px-2 py-1"
+      type="text"
+      placeholder="username">
+
+    <div *ngIf="username.invalid && username.touched" class="text-red-500 text-sm">
+      <p *ngIf="username.errors?.['required']">Username is required</p>
+      <p *ngIf="username.errors?.['minlength']">Minimum 3 characters required</p>
+    </div>
+
+
+    <input 
+      ngModel
+      name="email"
+      #email="ngModel"
+      required
+      email
+      class="bg-zinc-200 mt-4 rounded-md w-full px-2 py-1"
+      type="email"
+      placeholder="email">
+
+    <div *ngIf="email.invalid && email.touched" class="text-red-500 text-sm">
+      <p *ngIf="email.errors?.['required']">Email is required</p>
+      <p *ngIf="email.errors?.['email']">Enter valid email</p>
+    </div>
+
+
+    <input 
+      ngModel
+      name="password"
+      #password="ngModel"
+      required
+      minlength="6"
+      class="bg-zinc-200 mt-4 rounded-md w-full px-2 py-1"
+      type="password"
+      placeholder="password"
+      autocomplete="new-password">
+
+    <div *ngIf="password.invalid && password.touched" class="text-red-500 text-sm">
+      <p *ngIf="password.errors?.['required']">Password is required</p>
+      <p *ngIf="password.errors?.['minlength']">Minimum 6 characters required</p>
+    </div>
+
+
+    <select 
+      ngModel
+      name="role"
+      #role="ngModel"
+      required
+      class="bg-zinc-200 mt-4 px-2 py-2 w-full rounded-md">
+
+      <option value="">Select Role</option>
+      <option value="Manager">Manager</option>
+      <option value="Employee">Employee</option>
+    </select>
+
+    <div *ngIf="role.invalid && role.touched" class="text-red-500 text-sm">
+      Role is required
+    </div>
+
+
+    <button 
+      type="submit"
+      [disabled]="userForm.invalid"
+      class="bg-blue-500 px-2 py-1 ml-20 cursor-pointer rounded-md mt-3 disabled:bg-gray-400">
+      Register
+    </button>
+
+  </form>
+</div>
